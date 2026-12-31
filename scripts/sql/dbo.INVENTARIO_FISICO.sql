@@ -1,0 +1,14 @@
+-- Inventario físico (INF): existencia al capturar + bodega en cabecera
+-- @UPDATER_CHUNK InventarioFisicoDocproductosExistencia
+IF COL_LENGTH('dbo.DOCPRODUCTOS', 'EXISTENCIA_SISTEMA') IS NULL
+BEGIN
+  ALTER TABLE dbo.DOCPRODUCTOS ADD EXISTENCIA_SISTEMA FLOAT NULL;
+END
+GO
+
+-- @UPDATER_CHUNK InventarioFisicoDocumentosBodega
+IF COL_LENGTH('dbo.DOCUMENTOS', 'CODBODEGA') IS NULL
+BEGIN
+  ALTER TABLE dbo.DOCUMENTOS ADD CODBODEGA INT NULL;
+END
+GO

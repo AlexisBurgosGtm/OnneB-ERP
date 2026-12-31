@@ -1,0 +1,45 @@
+---
+description: Al crear vistas/submenús, integrarlos en licencias (MENU_GROUPS) — catálogo consumido desde fuera del repo
+alwaysApply: true
+---
+
+# Licencias — nuevas vistas y submenús
+
+Cuando agregues una **vista nueva**, un **`data-menu`**, o un **submenú del sidebar** en **OnneB**, debes dejarlo cubierto por el sistema de licencias (instalación completa).
+
+El generador externo permite marcar **módulo completo** o **vistas individuales** (ej. Operaciones sin Compras). Ambas salen de `MENU_GROUPS`.
+
+## Fuente de verdad
+
+El catálogo **no se duplica**: vive en `MENU_GROUPS` vía `lib/license-modules.js` → `lib/roles-usuarios.js`.
+
+La **emisión de licencias** se hace desde el proyecto que consume este repositorio (ruta configurada como `ONNEB_ROOT` u origen equivalente). En este workspace **no** se agregan tareas ni reglas específicas de otros proyectos.
+
+No hay generador local en el repo del POS (`GENERADOR LICENCIAS` eliminado).
+
+Si el menú no está en `MENU_GROUPS`, el catálogo quedará incompleto para quien lea este repo.
+
+## Checklist obligatorio (mismo PR / misma tarea)
+
+1. **`public/index.html`** — ítem `data-menu="…"` en el accordion correcto.
+2. **`lib/roles-usuarios.js`**
+   - `ALL_MENUS`
+   - `MENU_LABELS`
+   - **`MENU_GROUPS`** ← módulo comercial (`operaciones`, `inventarios`, `traslados`, etc.). Si es un área nueva, crea un grupo nuevo con `id` estable.
+3. **`public/js/tipo-empleado-access.js`** — `ALL_MENUS` (y listas por tipo si aplica).
+4. **`public/js/app.js`** — `menuLabels` + `load` de la vista.
+5. **`lib/license-modules.js`** — si hay ruta API nueva, agregar en `API_PREFIX_RULES` con:
+   - `module`: id del grupo
+   - `menus`: array con el `data-menu` de esa vista (o varias si la API es compartida)
+6. Script de la vista + CSS si corresponde.
+7. Tras publicar, actualizar el catálogo de licencias en el proyecto que emite claves (lee este mismo `MENU_GROUPS`).
+
+## No hacer
+
+- No recrear un generador de licencias dentro de OnneB ni duplicar el catálogo fuera de `MENU_GROUPS`.
+- No dejar APIs nuevas sin mapear a `menus`: quedarían sin control fino de licencia.
+- No usar un `id` de módulo distinto al de `MENU_GROUPS`.
+
+## Verificación
+
+Al arrancar el POS se advierte si hay menús en `ALL_MENUS` fuera de `MENU_GROUPS`. También: `npm run license:check`.

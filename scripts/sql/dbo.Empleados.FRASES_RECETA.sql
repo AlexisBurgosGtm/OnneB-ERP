@@ -1,0 +1,7 @@
+-- Textos opcionales para receta médica (médico tratante)
+-- @UPDATER_CHUNK EMPLEADOS_FRASES_RECETA
+/* MODULO:RH:EMPLEADOS_FRASES_RECETA */
+IF COL_LENGTH('dbo.Empleados', 'FRASE1') IS NULL
+  ALTER TABLE dbo.Empleados ADD FRASE1 VARCHAR(250) NULL;
+IF COL_LENGTH('dbo.Empleados', 'FRASE2') IS NULL
+  ALTER TABLE dbo.Empleados ADD FRASE2 VARCHAR(250) NULL;

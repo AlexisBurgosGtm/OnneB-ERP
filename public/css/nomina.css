@@ -1,0 +1,226 @@
+.nomina-doc-list-wrap,
+.nomina-doc-editor-wrap,
+.nomina-config-view,
+.nomina-empleados-view {
+  max-width: 100%;
+}
+
+.nomina-empleados-view {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  align-self: stretch;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1.5rem;
+}
+
+.nomina-config-params-card .form-label,
+.nomina-config-dept-card .form-label {
+  font-size: 0.72rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.nomina-dept-table {
+  max-height: min(420px, calc(100vh - 260px));
+  overflow: auto;
+}
+
+.nomina-dept-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bs-body-bg, #fff);
+  z-index: 1;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.nomina-lines-table {
+  max-height: calc(100vh - 280px);
+  overflow: auto;
+}
+
+.nomina-lines-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bs-body-bg, #fff);
+  z-index: 1;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.nomina-lines-table .nomina-money.flex-grow-1 {
+  min-width: 5.5rem;
+}
+
+.nomina-lines-table .nomina-line-deducciones {
+  flex: 0 0 auto;
+}
+
+/* Nómina interna — tabla de líneas */
+.nomina-lines-table-interna {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  background: var(--bs-body-bg, #fff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.nomina-interna-grid {
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+}
+
+.nomina-interna-grid thead th {
+  background: linear-gradient(180deg, #f8f9fb 0%, #eef1f5 100%);
+  border-bottom-width: 2px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #495057;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.nomina-interna-grid tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.nomina-interna-grid tbody tr:hover {
+  background: rgba(var(--bs-primary-rgb, 13, 110, 253), 0.06);
+}
+
+.nomina-interna-grid td,
+.nomina-interna-grid th {
+  vertical-align: middle;
+  padding: 0.35rem 0.45rem;
+}
+
+.nomina-interna-grid .nomina-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.nomina-interna-grid .nomina-salarioq,
+.nomina-interna-grid td.text-end.fw-semibold {
+  color: var(--bs-primary, #0d6efd);
+}
+
+.nomina-col-empleado {
+  min-width: 12rem;
+  max-width: 18rem;
+}
+
+.nomina-emp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.nomina-emp-nombre {
+  font-weight: 600;
+  line-height: 1.25;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nomina-emp-puesto {
+  font-size: 0.72rem;
+  color: var(--bs-secondary-color, #6c757d);
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nomina-interna-grid .nomina-notas {
+  min-width: 7rem;
+  max-width: 10rem;
+}
+
+.nomina-interna-grid .nomina-notas .form-control {
+  font-size: 0.75rem;
+}
+
+.nomina-interna-grid .form-control-sm,
+.nomina-interna-grid .input-group-sm {
+  min-height: calc(1.5em + 0.5rem + 2px);
+}
+
+.nomina-ded-modal-panels .nomina-ded-panel {
+  min-height: 16rem;
+}
+
+.nomina-ded-vales-table,
+.nomina-ded-cargos-table {
+  max-height: min(22rem, 45vh);
+  overflow: auto;
+}
+
+.nomina-ded-vales-table thead th,
+.nomina-ded-cargos-table thead th {
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.nomina-line-excluded {
+  opacity: 0.55;
+}
+
+.nomina-num {
+  min-width: 88px;
+}
+
+.nomina-money .input-group-text {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.nomina-doc-card .pos-pedido-card-total {
+  font-size: 0.95rem;
+}
+
+.empleados-foto-card .empleados-foto-preview {
+  width: 96px;
+  height: 120px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empleados-foto-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.empleados-foto-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  color: #9ca3af;
+  font-size: 0.75rem;
+  width: 100%;
+  height: 100%;
+}
+
+.empleados-foto-placeholder i {
+  font-size: 1.75rem;
+}
+
+.asistencia-buscar-list .list-group-item.active {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}

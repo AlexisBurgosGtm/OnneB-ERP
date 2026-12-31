@@ -1,0 +1,12 @@
+---
+description: OnneB-ERP en workspace multi-carpeta (hermano Orquestador)
+alwaysApply: true
+---
+
+# Workspace — OnneB ERP (esta carpeta)
+
+- Repositorio y carpeta de trabajo: **OnneB-ERP** (producto OnneB / OnneB PLUS, Guatemala).
+- En el mismo workspace existe **Orquestador** (`OnneB-Orquestador`); no aplicar cambios del ERP allí ni mezclar código salvo pedido explícito del usuario.
+- **No** existe FS-SV, FS ERP, «Los ERP» en este ecosistema OnneB.
+- **No** ofrecer «replicar en FS-SV», «ambos ERP», ni prefijo WhatsApp 503 salvo pedido explícito para otro proyecto fuera de OnneB.
+- Todo cambio de código, reglas y seeds del **ERP** aplica **solo en OnneB-ERP**.

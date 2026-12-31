@@ -1,0 +1,24 @@
+/* Modal nueva lesión — consulta dermatológica */
+.cons-derma-lesion-modal .swal2-deny.cons-derma-btn-solo-guardar {
+  background: linear-gradient(180deg, #f0f4ff 0%, #e2e8f8 100%);
+  border: 1px solid #6c8fd4;
+  color: #1e3a6e;
+  font-weight: 600;
+  padding: 0.55rem 1.15rem;
+  box-shadow: 0 1px 3px rgba(30, 58, 110, 0.12);
+}
+
+.cons-derma-lesion-modal .swal2-deny.cons-derma-btn-solo-guardar:hover {
+  background: linear-gradient(180deg, #e8eeff 0%, #d4dff5 100%);
+  border-color: #4a6fb8;
+  color: #152d57;
+}
+
+.cons-derma-lesion-modal .swal2-deny.cons-derma-btn-solo-guardar:focus-visible {
+  outline: 2px solid #4a6fb8;
+  outline-offset: 2px;
+}
+
+.cons-derma-lesion-modal .swal2-deny.cons-derma-btn-solo-guardar .fa-floppy-disk {
+  color: #2d5aa8;
+}

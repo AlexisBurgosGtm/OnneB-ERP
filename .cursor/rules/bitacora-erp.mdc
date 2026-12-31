@@ -1,0 +1,49 @@
+---
+description: Bitácora ERP (pendiente) — tabla única, 90 días, acciones críticas
+alwaysApply: false
+---
+
+# Bitácora ERP — integración planificada (no implementada aún)
+
+Registro ligero de acciones **críticas** por empresa. **Una sola tabla** en la BD del cliente; sin réplicas, sin triggers masivos, sin loguear lecturas ni cada guardado rutinario.
+
+## Alcance acordado
+
+- **Solo acciones críticas:** **eliminar**, **anular** y **editar** (cambios relevantes en entidades sensibles: documentos, productos, marcas, precios en venta, catálogos que hoy ya tienen DELETE en API, etc.).
+- **Solo textos cortos:** resumen legible en una línea; sin volcar documentos completos, XML, PDF ni JSON grande.
+- **Retención:** **90 días**; purga periódica de filas antiguas (job en servidor o procedimiento llamado al arranque 1×/día — definir en la tarea de implementación).
+
+## Tabla sugerida (única fuente)
+
+`dbo.BITACORA_ERP` (nombre estable al implementar):
+
+| Columna | Notas |
+|--------|--------|
+| `ID` | Identity |
+| `EMPNIT` | Empresa |
+| `FECHA` | `DATETIME`, default `GETDATE()` |
+| `CODEMPLEADO` o `USUARIO` | Quién actuó (sesión ERP) |
+| `ACCION` | Código corto: `ELIMINAR`, `ANULAR`, `EDITAR` (+ sufijo opcional: `PRODUCTO`, `DOCUMENTO`, `MARCA`, `PRECIO_VENTA`, …) |
+| `ENTIDAD` | Tipo: `DOCUMENTO`, `PRODUCTO`, `MARCA`, … |
+| `REF` | Referencia corta: `FAC-123`, `CODPROD`, etc. |
+| `RESUMEN` | `NVARCHAR(500)` máx. — descripción humana breve |
+| `DETALLE` | Opcional, `NVARCHAR(500)` máx. — solo si hace falta (ej. «precio 10 → 12»); puede omitirse en v1 |
+
+Índice: `(EMPNIT, FECHA DESC)`. Sin FK a filas que puedan borrarse.
+
+## Implementación futura (checklist)
+
+1. **Actualizador BD** — DDL en `scripts/sql/dbo.bitacora-erp.sql` + seed updater (regla `actualizador-bd-schema.mdc`).
+2. **`lib/bitacora-erp.js`** — `registrarBitacora(pool, ctx)`; escritura **no debe fallar** la operación de negocio (try/catch + warn).
+3. **Enganche gradual** — DELETE/anular/editar en rutas existentes (`catalogo-empresa`, facturación, etc.), no middleware global al inicio.
+4. **Purga 90 días** — misma lib o `server.js` con throttle (una vez al día).
+5. **Vista + licencias** — cuando exista UI: menú en Reportes, `MENU_GROUPS`, `license:check` (regla `licencias-nuevas-vistas.mdc`).
+
+## No hacer
+
+- Múltiples tablas por módulo.
+- Bitácora de cada consulta o cada línea de venta sin cambio crítico.
+- Bloquear venta/catálogo si falla el INSERT de bitácora.
+- Retención ilimitada.
+
+Cuando el usuario pida implementar la bitácora, seguir este documento y el checklist de licencias/actualizador en el mismo PR o lote de cambios.

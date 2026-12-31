@@ -1,0 +1,33 @@
+---
+description: VistaCompartida — pestañas internas (máx. 1 por vista)
+alwaysApply: false
+---
+
+# VistaCompartida
+
+Pestañas internas tipo Chrome en OnneB: varias vistas abiertas a la vez, sin ventanas del navegador.
+
+## Fase 1 (implementada)
+
+- Setting **`VISTAS EN PESTAÑAS`** (SI/NO, default NO) en Config general.
+- Máximo **una pestaña por** `data-menu`. Reabrir enfoca la existente.
+- **Sin keep-alive**: al activar una pestaña se remonta `View.load(#main-content)`.
+- Shell: `#view-tabs-bar` + `public/js/view-tabs.js` + router en `app.js`.
+
+## Decisiones
+
+- Pueden coexistir vistas distintas (ej. Facturación + Compras), nunca dos de la misma.
+- No reescribir el negocio de cada vista en esta fase.
+
+## Fuera de alcance / fases siguientes
+
+- Keep-alive (N DOMs vivos) — riesgoso con singletons / listeners.
+- Dos documentos de la misma vista a la vez → factories por instancia.
+- `cleanup` / `onLeave` opcional en vistas con timers o trabajo a medias (POS, facturación).
+
+## Archivos clave
+
+- `public/js/view-tabs.js`
+- `public/js/app.js` — `navigateToMenu` / `mountMenuView`
+- `public/index.html` — `#view-tabs-bar`
+- `lib/settings.js` — `VISTAS EN PESTAÑAS`

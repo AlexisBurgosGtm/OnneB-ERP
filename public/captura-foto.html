@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Permissions-Policy" content="camera=(self)">
+  <title>Tomar foto — OnneB</title>
+  <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/captura-foto.css">
+</head>
+<body class="captura-foto-body">
+  <div id="captura-app" class="captura-foto-app">
+    <p id="captura-status" class="captura-foto-status" role="status">Iniciando cámara…</p>
+    <div class="captura-foto-video-wrap">
+      <video id="captura-video" class="captura-foto-video" playsinline webkit-playsinline autoplay muted></video>
+      <img id="captura-preview" class="captura-foto-preview" alt="" hidden>
+      <button type="button" class="captura-foto-tap-camera" id="captura-tap-camera" hidden>
+        Abrir cámara del teléfono
+      </button>
+    </div>
+  </div>
+  <input type="file" id="captura-file" accept="image/*" capture="environment" hidden>
+  <div id="captura-actions" class="captura-foto-actions">
+    <button type="button" class="btn btn-outline-light" id="captura-cancel">Cancelar</button>
+    <button type="button" class="btn btn-primary" id="captura-send" disabled>Enviar</button>
+  </div>
+  <p id="captura-done-msg" class="captura-foto-msg" hidden>Puede cerrar esta página.</p>
+  <script src="/js/captura-foto.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* Reportes → Reportes de Usuarios (reusa estilos repven-*) */
+
+/* Modales en body — por encima del FAB asistente / menú (z-index ~99999) */
+body.repusu-modal-open .repusu-detail-modal {
+  z-index: 100080 !important;
+}
+
+body.repusu-modal-open .modal-backdrop.show {
+  z-index: 100070 !important;
+  background-color: rgba(15, 23, 42, 0.42) !important;
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  opacity: 1 !important;
+}
+
+.repusu-detail-modal .modal-dialog {
+  margin: 1.25rem auto;
+  max-height: calc(100vh - 2.5rem);
+}
+
+.repusu-detail-modal .modal-content {
+  background-color: var(--app-surface, var(--bs-body-bg, #fff));
+  color: var(--app-text, var(--bs-body-color, #212529));
+  border: 1px solid var(--app-border, var(--bs-border-color, #dee2e6));
+  box-shadow:
+    0 18px 48px rgba(15, 23, 42, 0.22),
+    0 4px 14px rgba(0, 0, 0, 0.1);
+  border-radius: var(--app-radius-modal, 0.65rem);
+  overflow: hidden;
+}
+
+.repusu-detail-modal .modal-header {
+  border-color: var(--app-border, var(--bs-border-color, #dee2e6));
+  background: var(--app-surface, var(--bs-body-bg, #fff));
+}
+
+.repusu-detail-modal .modal-body {
+  background: var(--app-surface, var(--bs-body-bg, #fff));
+  max-height: min(72vh, 640px);
+  overflow: auto;
+}
+.repusu-exist-ok {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.repusu-exist-bad {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.repusu-row-sin-corte {
+  background: rgba(147, 51, 234, 0.08);
+}
+
+.repusu-row-sin-corte td.repusu-col-sin-corte {
+  color: #7c3aed;
+  font-style: italic;
+}
+
+.repusu-row-click {
+  cursor: pointer;
+}
+
+.repusu-row-click:hover {
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.repusu-leyenda-sin-corte {
+  background: rgba(147, 51, 234, 0.12);
+  color: #6d28d9;
+  font-size: 0.75rem;
+}

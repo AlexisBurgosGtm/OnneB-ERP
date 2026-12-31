@@ -1,0 +1,19 @@
+{
+  "name": "onneb-update-agent",
+  "version": "1.10.0",
+  "description": "Agente local para actualizar remotamente el ERP OnneB en la PC del cliente (Windows). Se conecta de salida a un servidor relay por WebSocket seguro, recibe comandos firmados (update / runsql) y los ejecuta.",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "server": "node server-example.js",
+    "genkeys": "node tools/genkeys.js"
+  },
+  "author": "Alexis Burgos",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mssql": "^11.0.1",
+    "ws": "^8.18.0"
+  }
+}

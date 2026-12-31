@@ -1,0 +1,36 @@
+---
+description: Lotes de vencimiento (inventario por lote)
+alwaysApply: false
+---
+
+# Lotes de vencimiento
+
+Nombre oficial: **lotes de vencimiento**.
+
+## Estado (OnneB)
+
+**Fase 1 implementada** (sin romper inventario actual):
+
+- `PRODUCTOS.USA_LOTES` — `SI`/`NO`, **default `NO`** (no exige lote).
+- `DOCPRODUCTOS.NOLOTE`, `DOCPRODUCTOS.FVENCLOTE` — **no** reutilizar `NOSERIE` ni `PRODUCTOS.VENCIMIENTO` para lotes.
+- Tabla `INVSALDO_LOTE` (saldo por lote); `INVSALDO` / `PRODUCTOS.EXISTENCIA` siguen siendo el total.
+- Hook en `lib/inventario.js` → `lib/inventario-lote.js`: solo actúa si `USA_LOTES = SI` **y** la línea trae `NOLOTE`.
+- API consulta: `GET /api/inventario/lotes?empnit=&codprod=`.
+- Compras / facturación: aceptan `NOLOTE` y `FVENCLOTE` en el body al agregar línea (opcional).
+
+Schema (solo Actualizador, sin ALTER en runtime):
+
+- `npm run seed:updater:lotes` → `dbo.INVSALDO_LOTE_SCHEMA.sql` (USA_LOTES, NOLOTE, FVENCLOTE, INVSALDO_LOTE).
+- `npm run seed:updater:productos-usa-lotes` → chunk mínimo `dbo.PRODUCTOS_USA_LOTES.sql` si solo falta la columna.
+- Cliente: Actualizador BD **2026 / P**. El agente debe ejecutar los seeds al cambiar DDL, no esperar carga manual.
+
+## No confundir
+
+- `PRODUCTOS.VENCIMIENTO`, `PRODUCTOS.SERIE`, `DOCPRODUCTOS.NOSERIE` — catálogo / serie legacy, **no** control por lote.
+
+## Pendiente (fases siguientes)
+
+- UI picker de lote en compra/venta/POS (hoy solo API).
+- Validar lote obligatorio cuando `USA_LOTES = SI`.
+- Recalc inventario desde líneas con `NOLOTE`.
+- FIFO/FEFO.

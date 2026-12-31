@@ -1,0 +1,512 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--login-bg, #ffffff);
+  color: var(--login-text, #1a1a1a);
+  overflow: hidden;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.view-active {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.view-next {
+  transform: translateX(100%);
+  z-index: 1;
+}
+
+.view-exit-left {
+  transform: translateX(-100%);
+  z-index: 1;
+}
+
+.view-enter-from-right {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.view-exit-right {
+  transform: translateX(100%);
+  z-index: 1;
+}
+
+.view-enter-from-left {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.view-start-left {
+  transform: translateX(-100%);
+  z-index: 2;
+}
+
+/* Cambio de vista sin animación (logout / login) */
+.view-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#view-login.view-active {
+  z-index: 10;
+}
+
+#view-main.view-active {
+  z-index: 5;
+}
+
+/* Main — fondo blanco como login */
+#view-main {
+  background: var(--app-bg, #ffffff);
+  color: var(--app-text);
+  --bs-border-radius: var(--app-radius);
+  --bs-border-radius-sm: var(--app-radius-sm);
+  --bs-border-radius-lg: var(--app-radius);
+  --bs-border-radius-xl: var(--app-radius-modal);
+  --bs-border-radius-xxl: calc(var(--app-radius-modal) + 0.15rem);
+  --bs-card-border-radius: var(--app-radius);
+  --bs-card-border-color: var(--app-border);
+  --bs-card-bg: var(--app-surface, #fff);
+  --bs-box-shadow-sm: var(--app-shadow);
+}
+
+#view-main .text-muted {
+  color: var(--app-text-muted) !important;
+}
+
+.main-layout {
+  background: var(--app-bg, #ffffff);
+}
+
+/* Pestañas internas (VistaCompartida Fase 1) */
+.view-tabs-bar {
+  display: none;
+  flex-shrink: 0;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.2rem;
+  padding: 0.35rem 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--app-bg, #ffffff);
+  border-bottom: 1px solid color-mix(in srgb, var(--app-text, #222) 12%, transparent);
+  scrollbar-width: thin;
+}
+
+.view-tabs-bar.is-visible,
+.view-tabs-bar:not([hidden]) {
+  display: flex;
+}
+
+.view-tabs-bar[hidden] {
+  display: none !important;
+}
+
+.view-tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  max-width: 14rem;
+  border: 1px solid color-mix(in srgb, var(--app-text, #222) 14%, transparent);
+  border-bottom: none;
+  border-radius: 0.45rem 0.45rem 0 0;
+  background: color-mix(in srgb, var(--app-text, #222) 5%, var(--app-bg, #fff));
+  color: var(--app-text, #222);
+}
+
+.view-tab.is-active {
+  background: var(--app-bg, #ffffff);
+  border-color: color-mix(in srgb, var(--header-fg, #1d4ed8) 35%, transparent);
+  box-shadow: inset 0 -2px 0 var(--bs-primary, #0d6efd);
+  z-index: 1;
+}
+
+.view-tab-select {
+  display: inline-flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.45rem 0.35rem 0.55rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-tab-select i {
+  flex-shrink: 0;
+  opacity: 0.85;
+  font-size: 0.78rem;
+}
+
+.view-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-tab-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  margin: 0.15rem 0.2rem 0.15rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.view-tab-close:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--app-text, #222) 10%, transparent);
+}
+
+.main-header {
+  /* Fondo metálico definido en themes-ui.css (degradado por tema) */
+  color: var(--header-fg, #ffffff);
+}
+
+.main-header .fw-semibold,
+.main-header .main-title {
+  color: var(--header-fg, #ffffff);
+}
+
+.main-content {
+  min-height: 0;
+  background: var(--app-bg, #ffffff);
+  color: var(--app-text);
+}
+
+.main-content.align-items-stretch {
+  overflow: hidden;
+}
+
+.main-content > .pos-vista-wrap,
+.main-content > .pos-list-wrap,
+.main-content > .corte-caja-wrap,
+.main-content > .lista-precios-wrap,
+.main-content > .lista-facturas-wrap,
+.main-content > .cuadre-caja-wrap,
+.main-content > .config-general-wrap,
+.main-content > .config-contab-wrap,
+.main-content > .dashboard-admin-wrap,
+.main-content > .inicio-empleado-wrap,
+.main-content > .mb-wrap,
+.main-content > .cxp-wrap,
+.main-content > .formatos-impresion-wrap,
+.main-content > .actualizacion-costos-wrap,
+.main-content > .actualizacion-inventario-wrap,
+.main-content > .nomina-empleados-view,
+.main-content > .vales-caja-view,
+.main-content > .psim-vista-wrap,
+.main-content.productos-view-root {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  align-self: stretch;
+}
+
+.os-tt-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.os-tt-toolbar {
+  flex-shrink: 0;
+}
+
+.os-tt-filter-origen {
+  min-width: 14rem;
+  max-width: 22rem;
+}
+
+.os-tt-filter-search {
+  min-width: 12rem;
+}
+
+.os-tt-table-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.os-tt-table-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(100vh - 260px);
+  overflow: auto;
+}
+
+.authz-toolbar {
+  flex-shrink: 0;
+}
+
+.authz-filter-mes {
+  min-width: 8.5rem;
+}
+
+.authz-filter-anio {
+  min-width: 5.5rem;
+}
+
+.authz-filter-autorizado {
+  min-width: 7rem;
+}
+
+.authz-filter-search {
+  min-width: 12rem;
+}
+
+.main-content.flex-column {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.main-content.flex-column > .formatos-impresion-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.inicio-blank {
+  min-height: 100%;
+  background: var(--app-bg, #ffffff);
+}
+
+/* Bloqueo global durante guardado / actualización (POST, PUT, PATCH, DELETE) */
+body.onneb-mutation-busy {
+  cursor: wait;
+}
+
+body.onneb-mutation-busy .main-content button,
+body.onneb-mutation-busy .main-content .btn,
+body.onneb-mutation-busy .main-content [role='button'].pos-product-item,
+body.onneb-mutation-busy .sidebar-link,
+body.onneb-mutation-busy #btn-logout,
+body.onneb-mutation-busy #btn-theme-toggle,
+body.onneb-mutation-busy #btn-theme-toggle-login,
+body.onneb-mutation-busy #btn-menu-toggle,
+body.onneb-mutation-busy #btn-menu-fab,
+body.onneb-mutation-busy .btn-catalogo-nuevo,
+body.onneb-mutation-busy .btn-onneb-nuevo-fab,
+body.onneb-mutation-busy .btn-roles-guardar-fab,
+body.onneb-mutation-busy .pos-fab-finalizar,
+body.onneb-mutation-busy .pos-fab-barcode,
+body.onneb-mutation-busy .pos-fab-enviar-cocina,
+body.onneb-mutation-busy .pos-list-fab-nuevo {
+  pointer-events: none !important;
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+
+body.onneb-mutation-busy .swal2-container button {
+  pointer-events: auto;
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* —— UI global: cards, tablas, forms (misma línea visual del piloto) —— */
+#view-main .card {
+  border: 1px solid var(--app-border, #e5e7eb);
+  border-radius: var(--app-radius) !important;
+  box-shadow: var(--app-shadow);
+  background: var(--app-surface, #fff);
+}
+
+#view-main .card > .card-header {
+  border-bottom: 1px solid var(--app-border, #e5e7eb);
+  background: color-mix(in srgb, var(--app-surface, #fff) 92%, var(--app-bg, #f5f5f5));
+}
+
+#view-main .card.shadow-sm,
+#view-main .card.shadow,
+#view-main .card.shadow-lg {
+  box-shadow: var(--app-shadow) !important;
+}
+
+#view-main .form-control,
+#view-main .form-select,
+#view-main .input-group-text {
+  border-radius: var(--app-radius-input);
+  border-color: color-mix(in srgb, var(--app-border, #dde1e6) 92%, transparent);
+}
+
+#view-main .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+#view-main .input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+#view-main .btn:not(.rounded-pill):not(.btn-menu-fab):not(.btn-onneb-nuevo-fab):not(.btn-roles-guardar-fab):not(.pos-list-fab-nuevo):not(.pos-fab-finalizar):not(.pos-fab-agregar):not(.pos-fab-barcode):not(.pos-fab-enviar-cocina):not(.btn-theme-fab) {
+  border-radius: var(--app-radius-sm);
+}
+
+#view-main .btn-sm:not(.rounded-pill) {
+  border-radius: var(--app-radius-sm);
+}
+
+#view-main .table-responsive {
+  border: 1px solid color-mix(in srgb, var(--app-border, #e0e0e0) 90%, transparent);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface, #fff);
+}
+
+#view-main .card > .table-responsive,
+#view-main .card-body > .table-responsive {
+  /* evita doble borde cuando la card ya enmarca la tabla */
+  border-color: color-mix(in srgb, var(--app-border, #e0e0e0) 75%, transparent);
+}
+
+#view-main .table {
+  --bs-table-striped-bg: transparent;
+  border-color: transparent;
+}
+
+#view-main .table > :not(caption) > * > * {
+  border-bottom-color: color-mix(in srgb, var(--app-border, #e8e8e8) 85%, transparent);
+}
+
+#view-main .table thead th,
+#view-main .table > thead > tr > th {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--app-text-muted, #6c757d);
+  background: color-mix(in srgb, var(--app-bg, #f5f5f5) 70%, var(--app-surface, #fff)) !important;
+  border-bottom: 1px solid var(--app-border, #e5e7eb) !important;
+}
+
+#view-main .table.table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: color-mix(in srgb, var(--onneb-brand, #7c3aed) 6%, transparent);
+}
+
+#view-main .list-group {
+  border-radius: var(--app-radius-sm);
+}
+
+#view-main .list-group-item:first-child {
+  border-top-left-radius: var(--app-radius-sm);
+  border-top-right-radius: var(--app-radius-sm);
+}
+
+#view-main .list-group-item:last-child {
+  border-bottom-left-radius: var(--app-radius-sm);
+  border-bottom-right-radius: var(--app-radius-sm);
+}
+
+/* Banner PWA — esquina superior izquierda */
+.onneb-pwa-install-banner {
+  position: fixed;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 1060;
+  max-width: min(28rem, calc(100vw - 1.25rem));
+  pointer-events: none;
+}
+
+.onneb-pwa-install-banner:not([hidden]) {
+  pointer-events: auto;
+}
+
+.onneb-pwa-install-banner__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--app-surface, #fff);
+  border: 1px solid var(--app-border, #e5e7eb);
+  border-radius: var(--app-radius-sm, 0.5rem);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.onneb-pwa-install-banner__row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.onneb-pwa-install-banner__http-tip {
+  line-height: 1.35;
+  color: var(--app-text-muted, #64748b);
+  padding-top: 0.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--app-border, #e5e7eb) 85%, transparent);
+}
+
+.onneb-pwa-install-banner__http-tip code {
+  font-size: 0.78em;
+  word-break: break-all;
+}
+
+.onneb-pwa-install-flag-link {
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.onneb-pwa-install-banner__icon {
+  border-radius: 0.35rem;
+  flex-shrink: 0;
+}
+
+.onneb-pwa-install-banner__text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+  font-size: 0.85rem;
+}
+
+.onneb-pwa-install-banner__close {
+  padding: 0.15rem 0.35rem;
+  margin: 0;
+  line-height: 1;
+  text-decoration: none;
+}

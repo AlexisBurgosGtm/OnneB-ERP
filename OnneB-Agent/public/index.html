@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente OnneB · Diagnóstico</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-card" autocomplete="off">
+    <div class="logo grande">O</div>
+    <h1>Agente OnneB</h1>
+    <p class="muted" id="loginEquipo">Bitácora de diagnóstico</p>
+    <label class="pin-lbl" for="pin">PIN de acceso</label>
+    <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="64" placeholder="••••••" required autofocus>
+    <button class="btn primario ancho" type="submit" id="btnEntrar">Entrar</button>
+    <p id="loginErr" class="err" role="alert"></p>
+  </form>
+</section>
+<div id="app" hidden>
+<header class="top">
+  <div class="brand">
+    <div class="logo">O</div>
+    <div>
+      <h1 id="cliente">Agente OnneB</h1>
+      <div class="sub"><span id="equipo">—</span> · agente <b id="version">—</b> · PC encendida hace <b id="uptime">—</b></div>
+    </div>
+  </div>
+  <div class="acciones">
+    <div id="badges" class="badges"></div>
+    <button id="btnDiag" class="btn primario" type="button">Diagnosticar ahora</button>
+    <span id="superBadge" class="badge super" hidden>super usuario</span>
+    <button id="btnTema" class="btn" type="button" title="Cambiar tema claro/oscuro">◐</button>
+    <button id="btnSalir" class="btn" type="button">Salir</button>
+  </div>
+</header>
+
+<main>
+  <section class="cards">
+    <article class="card" id="cardDisco">
+      <h2>Salud del disco</h2>
+      <div class="salud"><span id="discoBadge" class="badge-big gris">—</span><span id="discoHora" class="muted"></span></div>
+      <p id="discoDiag" class="diag">Sin datos todavía.</p>
+      <p id="discoRec" class="rec"></p>
+      <div id="discoVols" class="vols"></div>
+      <details id="discoDet"><summary>Detalle de discos</summary><div id="discoLista"></div></details>
+    </article>
+    <article class="card">
+      <h2>RAM</h2>
+      <div class="big"><span id="ramPct">—</span><small> %</small></div>
+      <div class="barra"><div id="ramBar"></div></div>
+      <p class="muted" id="ramTot">—</p>
+      <p id="ramTop" class="top-proc">—</p>
+      <p id="appMem" class="muted"></p>
+    </article>
+    <article class="card">
+      <h2>CPU</h2>
+      <div class="big"><span id="cpuPct">—</span><small> %</small></div>
+      <div class="barra"><div id="cpuBar"></div></div>
+      <p class="muted" id="recHora">—</p>
+      <p id="cpuTop" class="top-proc">—</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="fila">
+      <h2>RAM y CPU del día</h2>
+      <div class="fila-der">
+        <label>Día <select id="selDia"></select></label>
+        <span class="ley"><i class="l-ram"></i>RAM %</span><span class="ley"><i class="l-cpu"></i>CPU %</span>
+      </div>
+    </div>
+    <div class="chart-wrap"><canvas id="chart" height="220"></canvas><div id="chartTip" class="tip" hidden></div></div>
+  </section>
+
+  <section class="card">
+    <div class="fila">
+      <h2>Eventos</h2>
+      <div class="fila-der">
+        <label>Desde <input type="date" id="desde"></label>
+        <label>Hasta <input type="date" id="hasta"></label>
+        <label>Nivel
+          <select id="nivel">
+            <option value="">Todos</option>
+            <option value="error">Solo errores</option>
+            <option value="aviso,error">Avisos y errores</option>
+            <option value="info">Solo info</option>
+          </select>
+        </label>
+        <input type="search" id="q" placeholder="Buscar texto…">
+      </div>
+    </div>
+    <div id="chips" class="chips"></div>
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead><tr><th class="c-fecha">Fecha y hora</th><th class="c-cat">Categoría</th><th>Detalle</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="3" class="muted">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="fila pie">
+      <span id="conteo" class="muted"></span>
+      <button id="btnMas" class="btn" type="button" hidden>Ver más</button>
+    </div>
+  </section>
+
+  <section class="card" id="diagOut" hidden>
+    <div class="fila"><h2>Resultado del diagnóstico</h2><button class="btn" type="button" id="btnCerrarDiag">Cerrar</button></div>
+    <pre id="diagTxt"></pre>
+  </section>
+</main>
+<footer class="muted">Actualización automática cada 60 s · <span id="actualizado">—</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

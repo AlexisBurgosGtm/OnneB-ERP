@@ -1,0 +1,5 @@
+-- @UPDATER_CHUNK EmpresasGiro
+IF COL_LENGTH('dbo.Empresas', 'GIRO') IS NULL
+BEGIN
+  ALTER TABLE dbo.Empresas ADD GIRO NVARCHAR(MAX) NULL;
+END;

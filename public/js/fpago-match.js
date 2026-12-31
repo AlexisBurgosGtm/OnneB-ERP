@@ -1,0 +1,1 @@
+!function(){function n(n){const o=Number(n);return Number.isFinite(o)?Math.round(1e3*o)/1e3:0}("undefined"!=typeof window?window:globalThis).FpagoMatch={FPAGO_DECIMALS:3,FPAGO_TOLERANCE:.01,roundFpago:n,fpagoAmountsMatch:function(o,t){return Math.abs(n(o)-n(t))<=.01+1e-9}}}();

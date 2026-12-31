@@ -1,0 +1,1937 @@
+/**
+ * OnneB POS — temas visuales (morado por defecto)
+ */
+:root {
+  /* Texto en botones con fondo semántico fuerte (siempre claro) */
+  --btn-fg-primary: #ffffff;
+  --btn-fg-success: #ffffff;
+  --btn-fg-danger: #ffffff;
+  --btn-fg-warning: #ffffff;
+  --btn-fg-info: #ffffff;
+  --btn-fg-muted: #ffffff;
+  --btn-fg-purple: #ffffff;
+  --btn-fg-guardar: #ffffff;
+  --fab-action-fg: #ffffff;
+
+  /* UI shell — redondeo / sombra (todos los temas) */
+  --app-radius: 0.9rem;
+  --app-radius-sm: 0.55rem;
+  --app-radius-input: 0.5rem;
+  --app-radius-modal: 1.15rem;
+  --app-shadow: 0 1px 2px color-mix(in srgb, var(--onneb-base-black, #000) 4%, transparent),
+    0 6px 18px color-mix(in srgb, var(--onneb-base-black, #000) 5%, transparent);
+  --app-shadow-hover: 0 2px 4px color-mix(in srgb, var(--onneb-base-black, #000) 5%, transparent),
+    0 10px 24px color-mix(in srgb, var(--onneb-brand, #7c3aed) 10%, transparent);
+}
+
+:root,
+[data-theme='purple'] {
+  --onneb-brand: #7c3aed;
+  --onneb-brand-dark: #5b21b6;
+  --onneb-brand-light: #a78bfa;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #1a0a2e;
+  --onneb-base-white: #faf8ff;
+
+  --onneb-color-primary: #4c1d95;
+  --onneb-color-secondary: #7c3aed;
+  --onneb-color-accent: #f5f3ff;
+  --onneb-text-muted: #a78bfa;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 18%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 35%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #2e1065 0%, #1e1b4b 100%);
+
+  --login-bg: #1a0a2e;
+  --login-bg-base: #140828;
+  --login-surface: #1e1033;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.72);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, var(--onneb-brand-dark) 0%, var(--onneb-brand) 55%, var(--onneb-brand-light) 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.45);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 18% 12%, color-mix(in srgb, var(--onneb-brand) 72%, transparent), transparent 58%),
+    radial-gradient(ellipse 80% 65% at 82% 18%, color-mix(in srgb, #c026d3 38%, var(--onneb-brand-dark)), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 55% 95%, color-mix(in srgb, var(--onneb-brand-dark) 65%, #000), transparent 55%),
+    linear-gradient(155deg, #2e1065 0%, var(--login-bg-base) 42%, #0a0418 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 35%, transparent);
+  --login-orb-a: color-mix(in srgb, var(--onneb-brand) 55%, transparent);
+  --login-orb-b: color-mix(in srgb, #a855f7 42%, transparent);
+  --login-orb-c: color-mix(in srgb, var(--onneb-brand-dark) 48%, transparent);
+  --login-glow: var(--onneb-brand-light);
+
+  --app-bg: #ffffff;
+  --app-surface: #faf8ff;
+  --app-text: #1e1033;
+  --app-text-muted: #6b7280;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 14%, #e5e7eb);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 9%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 22%, transparent);
+  --header-chip-text: #1e1033;
+
+  --fab-menu-bg: linear-gradient(145deg, #8b5cf6, #5b21b6);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #7c3aed;
+  --bs-primary-rgb: 124, 58, 237;
+}
+
+[data-theme='carbon'] {
+  --onneb-brand: #71717a;
+  --onneb-brand-dark: #3f3f46;
+  --onneb-brand-light: #a1a1aa;
+  --onneb-accent-on-brand: #fafafa;
+
+  --onneb-base-black: #09090b;
+  --onneb-base-white: #e4e4e7;
+
+  --onneb-color-primary: #27272a;
+  --onneb-color-secondary: #52525b;
+  --onneb-color-accent: #f4f4f5;
+  --onneb-text-muted: #a1a1aa;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-base-white) 8%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-base-white) 16%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+
+  --login-bg: #0f0f11;
+  --login-bg-base: #111113;
+  --login-surface: #18181b;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.68);
+  --login-border: rgba(255, 255, 255, 0.22);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #3f3f46 0%, #71717a 55%, #a1a1aa 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.65);
+  --login-glass-card: rgba(255, 255, 255, 0.09);
+  --login-field-line: rgba(255, 255, 255, 0.38);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 15% 15%, color-mix(in srgb, var(--onneb-brand-light) 35%, transparent), transparent 58%),
+    radial-gradient(ellipse 85% 70% at 88% 22%, color-mix(in srgb, var(--onneb-brand) 28%, transparent), transparent 52%),
+    linear-gradient(155deg, #0a0a0c 0%, var(--login-bg-base) 48%, #18181b 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.18);
+  --login-glass-shadow: color-mix(in srgb, var(--onneb-base-black) 45%, transparent);
+  --login-orb-a: color-mix(in srgb, var(--onneb-brand-light) 32%, var(--login-bg-base));
+  --login-orb-b: color-mix(in srgb, var(--onneb-brand) 26%, var(--login-bg-base));
+  --login-orb-c: color-mix(in srgb, var(--onneb-base-white) 12%, var(--login-bg-base));
+  --login-glow: var(--onneb-brand-light);
+
+  --app-bg: #111113;
+  --app-surface: #1c1c1f;
+  --app-text: #f4f4f5;
+  --app-text-muted: #a1a1aa;
+  --app-border: #3f3f46;
+  --header-chip-bg: color-mix(in srgb, var(--onneb-base-white) 6%, #18181b);
+  --header-chip-border: #3f3f46;
+  --header-chip-text: #f4f4f5;
+
+  --fab-menu-bg: linear-gradient(145deg, #52525b, #27272a);
+  --fab-menu-color: #fafafa;
+  --bs-primary: #71717a;
+  --bs-primary-rgb: 113, 113, 122;
+
+  color-scheme: dark;
+  --bs-body-color: #f4f4f5;
+  --bs-body-color-rgb: 244, 244, 245;
+  --bs-body-bg: #111113;
+  --bs-body-bg-rgb: 17, 17, 19;
+  --bs-emphasis-color: #fafafa;
+  --bs-emphasis-color-rgb: 250, 250, 250;
+  --bs-secondary-color: rgba(244, 244, 245, 0.78);
+  --bs-secondary-bg: #27272a;
+  --bs-secondary-bg-rgb: 39, 39, 42;
+  --bs-tertiary-bg: #18181b;
+  --bs-tertiary-bg-rgb: 24, 24, 27;
+  --bs-border-color: rgba(255, 255, 255, 0.28);
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.18);
+  --bs-light: #27272a;
+  --bs-light-rgb: 39, 39, 42;
+  --bs-dark: #f4f4f5;
+  --bs-dark-rgb: 244, 244, 245;
+  --bs-table-color: #f4f4f5;
+  --bs-table-bg: #09090b;
+  --bs-table-border-color: rgba(255, 255, 255, 0.32);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+  --bs-table-active-bg: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='blue'] {
+  --onneb-brand: #2563eb;
+  --onneb-brand-dark: #1d4ed8;
+  --onneb-brand-light: #60a5fa;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0f172a;
+  --onneb-base-white: #f8fafc;
+
+  --onneb-color-primary: #1e3a8a;
+  --onneb-color-secondary: #2563eb;
+  --onneb-color-accent: #eff6ff;
+  --onneb-text-muted: #93c5fd;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 16%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 32%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+
+  --login-bg: #0b1528;
+  --login-bg-base: #071018;
+  --login-surface: #0f172a;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.72);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, var(--onneb-brand-dark) 0%, var(--onneb-brand) 55%, var(--onneb-brand-light) 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.45);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 16% 14%, color-mix(in srgb, var(--onneb-brand) 68%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 84% 20%, color-mix(in srgb, #38bdf8 42%, var(--onneb-brand-dark)), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, var(--onneb-brand-dark) 62%, #000), transparent 55%),
+    linear-gradient(155deg, #1e3a8a 0%, var(--login-bg-base) 45%, #020617 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 35%, transparent);
+  --login-orb-a: color-mix(in srgb, var(--onneb-brand) 52%, transparent);
+  --login-orb-b: color-mix(in srgb, var(--onneb-brand-light) 45%, transparent);
+  --login-orb-c: color-mix(in srgb, var(--onneb-brand-dark) 42%, transparent);
+  --login-glow: var(--onneb-brand-light);
+
+  --app-bg: #ffffff;
+  --app-surface: #f8fafc;
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 14%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 22%, transparent);
+  --header-chip-text: #0f172a;
+
+  --fab-menu-bg: linear-gradient(145deg, #3b82f6, #1d4ed8);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #2563eb;
+  --bs-primary-rgb: 37, 99, 235;
+}
+
+[data-theme='corporativo'] {
+  --onneb-brand: #004b87;
+  --onneb-brand-dark: #003566;
+  --onneb-brand-light: #2e7bb8;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #001a33;
+  --onneb-base-white: #f4f8fc;
+
+  --onneb-color-primary: #002b5c;
+  --onneb-color-secondary: #004b87;
+  --onneb-color-accent: #e8f2fa;
+  --onneb-text-muted: #5b8cb8;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 16%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 30%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #003566 0%, #001a33 100%);
+
+  --login-bg: #001428;
+  --login-bg-base: #000d1a;
+  --login-surface: #001a33;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.26);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, var(--onneb-brand-dark) 0%, var(--onneb-brand) 52%, var(--onneb-brand-light) 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.1);
+  --login-field-line: rgba(255, 255, 255, 0.42);
+  --login-bg-gradient:
+    radial-gradient(ellipse 92% 72% at 14% 12%, color-mix(in srgb, var(--onneb-brand) 62%, transparent), transparent 58%),
+    radial-gradient(ellipse 78% 66% at 86% 18%, color-mix(in srgb, #2e7bb8 38%, var(--onneb-brand-dark)), transparent 52%),
+    radial-gradient(ellipse 88% 78% at 50% 100%, color-mix(in srgb, var(--onneb-brand-dark) 58%, #000), transparent 55%),
+    linear-gradient(155deg, #003566 0%, var(--login-bg-base) 44%, #000810 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.2);
+  --login-glass-shadow: color-mix(in srgb, #000 38%, transparent);
+  --login-orb-a: color-mix(in srgb, var(--onneb-brand) 48%, transparent);
+  --login-orb-b: color-mix(in srgb, var(--onneb-brand-light) 40%, transparent);
+  --login-orb-c: color-mix(in srgb, var(--onneb-brand-dark) 44%, transparent);
+  --login-glow: var(--onneb-brand-light);
+
+  --app-bg: #ffffff;
+  --app-surface: #f4f8fc;
+  --app-text: #001a33;
+  --app-text-muted: #5c6b7a;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 16%, #d8e4ef);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 7%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 24%, transparent);
+  --header-chip-text: #001a33;
+
+  --fab-menu-bg: linear-gradient(145deg, #2e7bb8, #003566);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #004b87;
+  --bs-primary-rgb: 0, 75, 135;
+}
+
+[data-theme='bw'] {
+  --onneb-brand: #404040;
+  --onneb-brand-dark: #2a2a2a;
+  --onneb-brand-light: #737373;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #1f1f1f;
+  --onneb-base-white: #f5f5f5;
+
+  --onneb-color-primary: #2a2a2a;
+  --onneb-color-secondary: #404040;
+  --onneb-color-accent: #f5f5f5;
+  --onneb-text-muted: #a3a3a3;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 30%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #3a3a3a 0%, #1f1f1f 100%);
+
+  --login-bg: #1a1a1a;
+  --login-bg-base: #121212;
+  --login-surface: #222222;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.7);
+  --login-border: rgba(255, 255, 255, 0.26);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, var(--onneb-brand-dark) 0%, var(--onneb-brand) 55%, var(--onneb-brand-light) 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.66);
+  --login-glass-card: rgba(255, 255, 255, 0.1);
+  --login-field-line: rgba(255, 255, 255, 0.42);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 16% 14%, color-mix(in srgb, var(--onneb-brand-light) 38%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 84% 20%, color-mix(in srgb, var(--onneb-brand) 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, var(--onneb-brand-dark) 55%, #000), transparent 55%),
+    linear-gradient(155deg, #2e2e2e 0%, var(--login-bg-base) 45%, #0a0a0a 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.2);
+  --login-glass-shadow: color-mix(in srgb, #000 35%, transparent);
+  --login-orb-a: color-mix(in srgb, var(--onneb-brand-light) 40%, transparent);
+  --login-orb-b: color-mix(in srgb, var(--onneb-brand) 36%, transparent);
+  --login-orb-c: color-mix(in srgb, var(--onneb-brand-dark) 40%, transparent);
+  --login-glow: var(--onneb-brand-light);
+
+  --app-bg: #ffffff;
+  --app-surface: #f7f7f7;
+  --app-text: #2a2a2a;
+  --app-text-muted: #6b6b6b;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 12%, #e5e5e5);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 22%, transparent);
+  --header-chip-text: #2a2a2a;
+
+  --fab-menu-bg: linear-gradient(145deg, #595959, #2a2a2a);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #404040;
+  --bs-primary-rgb: 64, 64, 64;
+}
+
+[data-theme='mustard'] {
+  --onneb-brand: #ca8a04;
+  --onneb-brand-dark: #a16207;
+  --onneb-brand-light: #facc15;
+  --onneb-accent-on-brand: #1c1917;
+
+  --onneb-base-black: #292524;
+  --onneb-base-white: #fffbeb;
+
+  --onneb-color-primary: #78350f;
+  --onneb-color-secondary: #ca8a04;
+  --onneb-color-accent: #fef9c3;
+  --onneb-text-muted: #ca8a04;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 16%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 38%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #78350f 0%, #292524 100%);
+
+  --login-bg: #1c1917;
+  --login-bg-base: #120f0d;
+  --login-surface: #292524;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.72);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, var(--onneb-brand-dark) 0%, var(--onneb-brand) 55%, var(--onneb-brand-light) 100%);
+  --login-btn-text: #1c1917;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.1);
+  --login-field-line: rgba(255, 255, 255, 0.42);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 18% 16%, color-mix(in srgb, var(--onneb-brand-light) 55%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 82% 22%, color-mix(in srgb, var(--onneb-brand) 48%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, var(--onneb-brand-dark) 58%, #000), transparent 55%),
+    linear-gradient(155deg, #78350f 0%, var(--login-bg-base) 45%, #0c0a09 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.2);
+  --login-glass-shadow: color-mix(in srgb, #000 35%, transparent);
+  --login-orb-a: color-mix(in srgb, var(--onneb-brand-light) 48%, transparent);
+  --login-orb-b: color-mix(in srgb, var(--onneb-brand) 42%, transparent);
+  --login-orb-c: color-mix(in srgb, var(--onneb-brand-dark) 38%, transparent);
+  --login-glow: var(--onneb-brand-light);
+
+  --app-bg: #ffffff;
+  --app-surface: #fffbeb;
+  --app-text: #292524;
+  --app-text-muted: #78716c;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 18%, #e7e5e4);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 10%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 24%, transparent);
+  --header-chip-text: #292524;
+
+  --fab-menu-bg: linear-gradient(145deg, #facc15, #a16207);
+  --fab-menu-color: #1c1917;
+  --bs-primary: #ca8a04;
+  --bs-primary-rgb: 202, 138, 4;
+}
+
+[data-theme='fire'] {
+  --onneb-brand: #ef4444;
+  --onneb-brand-dark: #b91c1c;
+  --onneb-brand-light: #fb923c;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #450a0a;
+  --onneb-base-white: #fff7ed;
+
+  --onneb-color-primary: #991b1b;
+  --onneb-color-secondary: #ef4444;
+  --onneb-color-accent: #ffedd5;
+  --onneb-text-muted: #fb923c;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 20%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 38%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #991b1b 0%, #450a0a 100%);
+
+  --login-bg: #450a0a;
+  --login-bg-base: #2a0505;
+  --login-surface: #7f1d1d;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #b91c1c 0%, #ef4444 45%, #fb923c 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.45);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #ef4444 72%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #fb923c 55%, #b91c1c), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #7f1d1d 68%, #000), transparent 55%),
+    linear-gradient(155deg, #991b1b 0%, var(--login-bg-base) 42%, #1a0303 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 38%, transparent);
+  --login-orb-a: color-mix(in srgb, #ef4444 55%, transparent);
+  --login-orb-b: color-mix(in srgb, #fb923c 48%, transparent);
+  --login-orb-c: color-mix(in srgb, #b91c1c 45%, transparent);
+  --login-glow: #fb923c;
+
+  --app-bg: #ffffff;
+  --app-surface: #fff7ed;
+  --app-text: #431407;
+  --app-text-muted: #9a3412;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 16%, #fed7aa);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 9%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 24%, transparent);
+  --header-chip-text: #431407;
+
+  --fab-menu-bg: linear-gradient(145deg, #fb923c, #b91c1c);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #ef4444;
+  --bs-primary-rgb: 239, 68, 68;
+}
+
+[data-theme='winter'] {
+  --onneb-brand: #0ea5e9;
+  --onneb-brand-dark: #0369a1;
+  --onneb-brand-light: #bae6fd;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0c4a6e;
+  --onneb-base-white: #f0f9ff;
+
+  --onneb-color-primary: #075985;
+  --onneb-color-secondary: #0ea5e9;
+  --onneb-color-accent: #e0f2fe;
+  --onneb-text-muted: #7dd3fc;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 16%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 40%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%);
+
+  --login-bg: #0c4a6e;
+  --login-bg-base: #082f49;
+  --login-surface: #0e7490;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.3);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #0369a1 0%, #0ea5e9 50%, #bae6fd 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.97);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.7);
+  --login-glass-card: rgba(255, 255, 255, 0.14);
+  --login-field-line: rgba(255, 255, 255, 0.48);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 12% 10%, color-mix(in srgb, #bae6fd 62%, transparent), transparent 58%),
+    radial-gradient(ellipse 85% 70% at 88% 20%, color-mix(in srgb, #0ea5e9 52%, #0369a1), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #0369a1 58%, #000), transparent 55%),
+    linear-gradient(155deg, #0c4a6e 0%, var(--login-bg-base) 45%, #020617 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.24);
+  --login-glass-shadow: color-mix(in srgb, #000 32%, transparent);
+  --login-orb-a: color-mix(in srgb, #bae6fd 50%, transparent);
+  --login-orb-b: color-mix(in srgb, #0ea5e9 45%, transparent);
+  --login-orb-c: color-mix(in srgb, #0369a1 40%, transparent);
+  --login-glow: #bae6fd;
+
+  --app-bg: #ffffff;
+  --app-surface: #f0f9ff;
+  --app-text: #0c4a6e;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 14%, #e0f2fe);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 22%, transparent);
+  --header-chip-text: #0c4a6e;
+
+  --fab-menu-bg: linear-gradient(145deg, #38bdf8, #0369a1);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #0ea5e9;
+  --bs-primary-rgb: 14, 165, 233;
+}
+
+[data-theme='navideno'] {
+  --onneb-brand: #dc2626;
+  --onneb-brand-dark: #14532d;
+  --onneb-brand-light: #fde047;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #14532d;
+  --onneb-base-white: #f0fdf4;
+
+  --onneb-color-primary: #166534;
+  --onneb-color-secondary: #dc2626;
+  --onneb-color-accent: #fef08a;
+  --onneb-text-muted: #86efac;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 38%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #14532d 0%, #7f1d1d 55%, #450a0a 100%);
+
+  --login-bg: #14532d;
+  --login-bg-base: #052e16;
+  --login-surface: #b91c1c;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.76);
+  --login-border: rgba(255, 255, 255, 0.32);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #166534 0%, #dc2626 48%, #ca8a04 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.97);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.72);
+  --login-glass-card: rgba(255, 255, 255, 0.14);
+  --login-field-line: rgba(255, 255, 255, 0.48);
+  --login-bg-gradient:
+    radial-gradient(ellipse 90% 70% at 8% 12%, color-mix(in srgb, #86efac 42%, transparent), transparent 55%),
+    radial-gradient(ellipse 85% 65% at 92% 8%, color-mix(in srgb, #fca5a5 48%, #dc2626), transparent 52%),
+    radial-gradient(ellipse 88% 75% at 50% 100%, color-mix(in srgb, #14532d 62%, #000), transparent 54%),
+    radial-gradient(ellipse 55% 45% at 78% 22%, color-mix(in srgb, #fde047 35%, transparent), transparent 50%),
+    linear-gradient(155deg, #166534 0%, var(--login-bg-base) 42%, #1e1b4b 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.26);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #4ade80 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #f87171 44%, transparent);
+  --login-orb-c: color-mix(in srgb, #fde047 40%, transparent);
+  --login-glow: #fef08a;
+
+  --app-bg: #ffffff;
+  --app-surface: #f0fdf4;
+  --app-text: #14532d;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #166534 16%, #bbf7d0);
+  --header-chip-bg: color-mix(in srgb, #dc2626 7%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #16a34a 22%, transparent);
+  --header-chip-text: #14532d;
+
+  --fab-menu-bg: linear-gradient(145deg, #22c55e, #b91c1c);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #dc2626;
+  --bs-primary-rgb: 220, 38, 38;
+}
+
+[data-theme='summer'] {
+  --onneb-brand: #f59e0b;
+  --onneb-brand-dark: #d97706;
+  --onneb-brand-light: #fcd34d;
+  --onneb-accent-on-brand: #1c1917;
+
+  --onneb-base-black: #78350f;
+  --onneb-base-white: #fefce8;
+
+  --onneb-color-primary: #b45309;
+  --onneb-color-secondary: #f59e0b;
+  --onneb-color-accent: #fef9c3;
+  --onneb-text-muted: #fbbf24;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 18%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 42%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #d97706 0%, #78350f 100%);
+
+  --login-bg: #78350f;
+  --login-bg-base: #451a03;
+  --login-surface: #b45309;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #d97706 0%, #f59e0b 45%, #fcd34d 100%);
+  --login-btn-text: #1c1917;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.12);
+  --login-field-line: rgba(255, 255, 255, 0.45);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 16% 14%, color-mix(in srgb, #fcd34d 58%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 84% 18%, color-mix(in srgb, #38bdf8 38%, #f59e0b), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #d97706 55%, #000), transparent 55%),
+    linear-gradient(155deg, #b45309 0%, var(--login-bg-base) 44%, #1c0a02 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #fcd34d 52%, transparent);
+  --login-orb-b: color-mix(in srgb, #38bdf8 35%, transparent);
+  --login-orb-c: color-mix(in srgb, #f59e0b 42%, transparent);
+  --login-glow: #fcd34d;
+
+  --app-bg: #ffffff;
+  --app-surface: #fefce8;
+  --app-text: #422006;
+  --app-text-muted: #78716c;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 18%, #fde68a);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 10%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 24%, transparent);
+  --header-chip-text: #422006;
+
+  --fab-menu-bg: linear-gradient(145deg, #fcd34d, #d97706);
+  --fab-menu-color: #1c1917;
+  --bs-primary: #f59e0b;
+  --bs-primary-rgb: 245, 158, 11;
+}
+
+[data-theme='autumn'] {
+  --onneb-brand: #ea580c;
+  --onneb-brand-dark: #9a3412;
+  --onneb-brand-light: #fdba74;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #431407;
+  --onneb-base-white: #fff7ed;
+
+  --onneb-color-primary: #9a3412;
+  --onneb-color-secondary: #ea580c;
+  --onneb-color-accent: #ffedd5;
+  --onneb-text-muted: #fb923c;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 18%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 36%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #9a3412 0%, #431407 100%);
+
+  --login-bg: #431407;
+  --login-bg-base: #2a0a04;
+  --login-surface: #7c2d12;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #9a3412 0%, #ea580c 50%, #fdba74 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 18% 14%, color-mix(in srgb, #fdba74 55%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 82% 20%, color-mix(in srgb, #a16207 42%, #9a3412), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #431407 65%, #000), transparent 55%),
+    linear-gradient(155deg, #7c2d12 0%, var(--login-bg-base) 44%, #1a0603 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 36%, transparent);
+  --login-orb-a: color-mix(in srgb, #fdba74 48%, transparent);
+  --login-orb-b: color-mix(in srgb, #a16207 38%, transparent);
+  --login-orb-c: color-mix(in srgb, #9a3412 42%, transparent);
+  --login-glow: #fdba74;
+
+  --app-bg: #ffffff;
+  --app-surface: #fff7ed;
+  --app-text: #431407;
+  --app-text-muted: #78716c;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 16%, #fed7aa);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 9%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 22%, transparent);
+  --header-chip-text: #431407;
+
+  --fab-menu-bg: linear-gradient(145deg, #fdba74, #9a3412);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #ea580c;
+  --bs-primary-rgb: 234, 88, 12;
+}
+
+[data-theme='valentine'] {
+  --onneb-brand: #ec4899;
+  --onneb-brand-dark: #be185d;
+  --onneb-brand-light: #f9a8d4;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #500724;
+  --onneb-base-white: #fdf2f8;
+
+  --onneb-color-primary: #9d174d;
+  --onneb-color-secondary: #ec4899;
+  --onneb-color-accent: #fce7f3;
+  --onneb-text-muted: #f472b6;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 18%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 38%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #9d174d 0%, #500724 100%);
+
+  --login-bg: #500724;
+  --login-bg-base: #3b0518;
+  --login-surface: #831843;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #be185d 0%, #ec4899 50%, #f9a8d4 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.12);
+  --login-field-line: rgba(255, 255, 255, 0.45);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 16% 12%, color-mix(in srgb, #ec4899 65%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 84% 18%, color-mix(in srgb, #f43f5e 45%, #be185d), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #9d174d 62%, #000), transparent 55%),
+    linear-gradient(155deg, #831843 0%, var(--login-bg-base) 44%, #2a0410 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #ec4899 52%, transparent);
+  --login-orb-b: color-mix(in srgb, #f9a8d4 45%, transparent);
+  --login-orb-c: color-mix(in srgb, #be185d 42%, transparent);
+  --login-glow: #f9a8d4;
+
+  --app-bg: #ffffff;
+  --app-surface: #fdf2f8;
+  --app-text: #500724;
+  --app-text-muted: #9d174d;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 14%, #fbcfe8);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 22%, transparent);
+  --header-chip-text: #500724;
+
+  --fab-menu-bg: linear-gradient(145deg, #f472b6, #be185d);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #ec4899;
+  --bs-primary-rgb: 236, 72, 153;
+}
+
+[data-theme='nature'] {
+  --onneb-brand: #16a34a;
+  --onneb-brand-dark: #15803d;
+  --onneb-brand-light: #4ade80;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #14532d;
+  --onneb-base-white: #f0fdf4;
+
+  --onneb-color-primary: #166534;
+  --onneb-color-secondary: #16a34a;
+  --onneb-color-accent: #dcfce7;
+  --onneb-text-muted: #86efac;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 16%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 36%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #166534 0%, #14532d 100%);
+
+  --login-bg: #14532d;
+  --login-bg-base: #0a2e1a;
+  --login-surface: #15803d;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #15803d 0%, #16a34a 50%, #4ade80 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #4ade80 55%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #22c55e 48%, #15803d), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #14532d 65%, #000), transparent 55%),
+    linear-gradient(155deg, #166534 0%, var(--login-bg-base) 44%, #052e16 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #4ade80 48%, transparent);
+  --login-orb-b: color-mix(in srgb, #22c55e 42%, transparent);
+  --login-orb-c: color-mix(in srgb, #15803d 40%, transparent);
+  --login-glow: #4ade80;
+
+  --app-bg: #ffffff;
+  --app-surface: #f0fdf4;
+  --app-text: #14532d;
+  --app-text-muted: #4b5563;
+  --app-border: color-mix(in srgb, var(--onneb-brand) 14%, #bbf7d0);
+  --header-chip-bg: color-mix(in srgb, var(--onneb-brand) 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, var(--onneb-brand) 22%, transparent);
+  --header-chip-text: #14532d;
+
+  --fab-menu-bg: linear-gradient(145deg, #4ade80, #15803d);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #16a34a;
+  --bs-primary-rgb: 22, 163, 74;
+}
+
+[data-theme='fs'] {
+  /* Variante Naturaleza: verde más oscuro + énfasis naranja + fondos blancos */
+  --onneb-brand: #ea580c;
+  --onneb-brand-dark: #c2410c;
+  --onneb-brand-light: #fb923c;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0f3d24;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #14532d;
+  --onneb-color-secondary: #ea580c;
+  --onneb-color-accent: #fff7ed;
+  --onneb-text-muted: #fb923c;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #14532d 0%, #0a2e1a 100%);
+
+  --login-bg: #0f3d24;
+  --login-bg-base: #071a10;
+  --login-surface: #14532d;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #c2410c 0%, #ea580c 50%, #fb923c 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #fb923c 42%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #ea580c 36%, #14532d), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #0f3d24 70%, #000), transparent 55%),
+    linear-gradient(155deg, #14532d 0%, var(--login-bg-base) 44%, #052e16 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #fb923c 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #ea580c 40%, transparent);
+  --login-orb-c: color-mix(in srgb, #14532d 42%, transparent);
+  --login-glow: #fb923c;
+
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-text: #0f3d24;
+  --app-text-muted: #57534e;
+  --app-border: color-mix(in srgb, #14532d 12%, #e7e5e4);
+  --header-chip-bg: color-mix(in srgb, #ea580c 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #ea580c 22%, transparent);
+  --header-chip-text: #0f3d24;
+
+  --fab-menu-bg: linear-gradient(145deg, #fb923c, #c2410c);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #ea580c;
+  --bs-primary-rgb: 234, 88, 12;
+}
+
+[data-theme='barca'] {
+  /* FC Barcelona — blaugrana */
+  --onneb-brand: #A50044;
+  --onneb-brand-dark: #7a0033;
+  --onneb-brand-light: #004D98;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0a1628;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #004D98;
+  --onneb-color-secondary: #A50044;
+  --onneb-color-accent: #edf2f7;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #004D98 0%, #A50044 100%);
+
+  --login-bg: #0a1628;
+  --login-bg-base: #050b14;
+  --login-surface: #004D98;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #7a0033 0%, #A50044 45%, #004D98 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #A50044 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #004D98 42%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #0a1628 70%, #000), transparent 55%),
+    linear-gradient(155deg, #004D98 0%, var(--login-bg-base) 44%, #A50044 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #A50044 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #004D98 40%, transparent);
+  --login-orb-c: color-mix(in srgb, #0a1628 42%, transparent);
+  --login-glow: #A50044;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #0a1628;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #004D98 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #A50044 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #A50044 22%, transparent);
+  --header-chip-text: #0a1628;
+
+  --fab-menu-bg: linear-gradient(145deg, #A50044, #004D98);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #A50044;
+  --bs-primary-rgb: 165, 0, 68;
+}
+
+[data-theme='realmadrid'] {
+  /* Real Madrid — blanco, oro, azul */
+  --onneb-brand: #00529F;
+  --onneb-brand-dark: #003a70;
+  --onneb-brand-light: #FEBE10;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0f172a;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #00529F;
+  --onneb-color-secondary: #FEBE10;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 12%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 40%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #00529F 0%, #0f172a 100%);
+
+  --login-bg: #0f172a;
+  --login-bg-base: #020617;
+  --login-surface: #00529F;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #003a70 0%, #00529F 50%, #FEBE10 100%);
+  --login-btn-text: #0f172a;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.12);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #FEBE10 38%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #00529F 44%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #0f172a 70%, #000), transparent 55%),
+    linear-gradient(155deg, #00529F 0%, var(--login-bg-base) 50%, #1e293b 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #FEBE10 42%, transparent);
+  --login-orb-b: color-mix(in srgb, #00529F 40%, transparent);
+  --login-orb-c: color-mix(in srgb, #ffffff 18%, transparent);
+  --login-glow: #FEBE10;
+
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #00529F 10%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #FEBE10 14%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #00529F 18%, transparent);
+  --header-chip-text: #0f172a;
+
+  --fab-menu-bg: linear-gradient(145deg, #FEBE10, #00529F);
+  --fab-menu-color: #0f172a;
+  --bs-primary: #00529F;
+  --bs-primary-rgb: 0, 82, 159;
+}
+
+[data-theme='manutd'] {
+  /* Manchester United — rojo, negro, oro */
+  --onneb-brand: #DA291C;
+  --onneb-brand-dark: #9b1c14;
+  --onneb-brand-light: #FBE122;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #111111;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #DA291C;
+  --onneb-color-secondary: #111111;
+  --onneb-color-accent: #fef2f2;
+  --onneb-text-muted: #6b7280;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 36%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #DA291C 0%, #111111 100%);
+
+  --login-bg: #111111;
+  --login-bg-base: #050505;
+  --login-surface: #DA291C;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #9b1c14 0%, #DA291C 55%, #FBE122 100%);
+  --login-btn-text: #111111;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.1);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #DA291C 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #FBE122 28%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #111111 80%, #000), transparent 55%),
+    linear-gradient(155deg, #DA291C 0%, var(--login-bg-base) 48%, #1a1a1a 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #DA291C 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #FBE122 32%, transparent);
+  --login-orb-c: color-mix(in srgb, #111111 50%, transparent);
+  --login-glow: #DA291C;
+
+  --app-bg: #fafafa;
+  --app-surface: #ffffff;
+  --app-text: #111111;
+  --app-text-muted: #6b7280;
+  --app-border: color-mix(in srgb, #DA291C 12%, #e5e5e5);
+  --header-chip-bg: color-mix(in srgb, #DA291C 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #DA291C 22%, transparent);
+  --header-chip-text: #111111;
+
+  --fab-menu-bg: linear-gradient(145deg, #DA291C, #111111);
+  --fab-menu-color: #FBE122;
+  --bs-primary: #DA291C;
+  --bs-primary-rgb: 218, 41, 28;
+}
+
+[data-theme='boca'] {
+  /* Boca Juniors — azul y oro */
+  --onneb-brand: #003087;
+  --onneb-brand-dark: #001f5c;
+  --onneb-brand-light: #F9B000;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0a1630;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #003087;
+  --onneb-color-secondary: #F9B000;
+  --onneb-color-accent: #eff6ff;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand-light) 40%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #003087 0%, #001f5c 55%, #F9B000 100%);
+
+  --login-bg: #001f5c;
+  --login-bg-base: #000f2e;
+  --login-surface: #003087;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #001f5c 0%, #003087 50%, #F9B000 100%);
+  --login-btn-text: #0a1630;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #003087 50%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #F9B000 36%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #001f5c 75%, #000), transparent 55%),
+    linear-gradient(155deg, #003087 0%, var(--login-bg-base) 48%, #F9B000 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #003087 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #F9B000 40%, transparent);
+  --login-orb-c: color-mix(in srgb, #001f5c 42%, transparent);
+  --login-glow: #F9B000;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #0a1630;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #003087 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #F9B000 14%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #003087 18%, transparent);
+  --header-chip-text: #0a1630;
+
+  --fab-menu-bg: linear-gradient(145deg, #003087, #F9B000);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #003087;
+  --bs-primary-rgb: 0, 48, 135;
+}
+
+[data-theme='mancity'] {
+  /* Manchester City — sky blue */
+  --onneb-brand: #6CABDD;
+  --onneb-brand-dark: #1C2C5B;
+  --onneb-brand-light: #FFFFFF;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #1C2C5B;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #6CABDD;
+  --onneb-color-secondary: #FFFFFF;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #6CABDD 0%, #1C2C5B 100%);
+
+  --login-bg: #1C2C5B;
+  --login-bg-base: #050505;
+  --login-surface: #6CABDD;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #1C2C5B 0%, #6CABDD 55%, #FFFFFF 100%);
+  --login-btn-text: #1C2C5B;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #6CABDD 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #FFFFFF 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #1C2C5B 75%, #000), transparent 55%),
+    linear-gradient(155deg, #6CABDD 0%, var(--login-bg-base) 48%, #1C2C5B 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #6CABDD 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #FFFFFF 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #1C2C5B 42%, transparent);
+  --login-glow: #6CABDD;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #1C2C5B;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #6CABDD 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #6CABDD 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #6CABDD 22%, transparent);
+  --header-chip-text: #1C2C5B;
+
+  --fab-menu-bg: linear-gradient(145deg, #6CABDD, #1C2C5B);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #6CABDD;
+  --bs-primary-rgb: 108, 171, 221;
+}
+
+[data-theme='arsenal'] {
+  /* Arsenal — rojo y oro */
+  --onneb-brand: #EF0107;
+  --onneb-brand-dark: #630104;
+  --onneb-brand-light: #9C824A;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #1a1a1a;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #EF0107;
+  --onneb-color-secondary: #9C824A;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #EF0107 0%, #630104 100%);
+
+  --login-bg: #630104;
+  --login-bg-base: #050505;
+  --login-surface: #EF0107;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #630104 0%, #EF0107 55%, #9C824A 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #EF0107 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #9C824A 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #630104 75%, #000), transparent 55%),
+    linear-gradient(155deg, #EF0107 0%, var(--login-bg-base) 48%, #630104 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #EF0107 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #9C824A 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #630104 42%, transparent);
+  --login-glow: #EF0107;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #1a1a1a;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #EF0107 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #EF0107 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #EF0107 22%, transparent);
+  --header-chip-text: #1a1a1a;
+
+  --fab-menu-bg: linear-gradient(145deg, #EF0107, #630104);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #EF0107;
+  --bs-primary-rgb: 239, 1, 7;
+}
+
+[data-theme='psg'] {
+  /* PSG — azul y rojo */
+  --onneb-brand: #004170;
+  --onneb-brand-dark: #001F3F;
+  --onneb-brand-light: #DA291C;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #001F3F;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #004170;
+  --onneb-color-secondary: #DA291C;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #004170 0%, #001F3F 100%);
+
+  --login-bg: #001F3F;
+  --login-bg-base: #050505;
+  --login-surface: #004170;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #001F3F 0%, #004170 55%, #DA291C 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #004170 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #DA291C 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #001F3F 75%, #000), transparent 55%),
+    linear-gradient(155deg, #004170 0%, var(--login-bg-base) 48%, #001F3F 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #004170 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #DA291C 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #001F3F 42%, transparent);
+  --login-glow: #004170;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #001F3F;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #004170 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #004170 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #004170 22%, transparent);
+  --header-chip-text: #001F3F;
+
+  --fab-menu-bg: linear-gradient(145deg, #004170, #001F3F);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #004170;
+  --bs-primary-rgb: 0, 65, 112;
+}
+
+[data-theme='chelsea'] {
+  /* Chelsea — azul royal */
+  --onneb-brand: #034694;
+  --onneb-brand-dark: #00205B;
+  --onneb-brand-light: #DBA111;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #00205B;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #034694;
+  --onneb-color-secondary: #DBA111;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #034694 0%, #00205B 100%);
+
+  --login-bg: #00205B;
+  --login-bg-base: #050505;
+  --login-surface: #034694;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #00205B 0%, #034694 55%, #DBA111 100%);
+  --login-btn-text: #00205B;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #034694 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #DBA111 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #00205B 75%, #000), transparent 55%),
+    linear-gradient(155deg, #034694 0%, var(--login-bg-base) 48%, #00205B 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #034694 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #DBA111 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #00205B 42%, transparent);
+  --login-glow: #034694;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #00205B;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #034694 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #034694 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #034694 22%, transparent);
+  --header-chip-text: #00205B;
+
+  --fab-menu-bg: linear-gradient(145deg, #034694, #00205B);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #034694;
+  --bs-primary-rgb: 3, 70, 148;
+}
+
+[data-theme='ferrari'] {
+  /* Ferrari — rojo racing */
+  --onneb-brand: #FF2800;
+  --onneb-brand-dark: #1a1a1a;
+  --onneb-brand-light: #FFF200;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #1a1a1a;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #FF2800;
+  --onneb-color-secondary: #FFF200;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #FF2800 0%, #1a1a1a 100%);
+
+  --login-bg: #1a1a1a;
+  --login-bg-base: #050505;
+  --login-surface: #FF2800;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #1a1a1a 0%, #FF2800 55%, #FFF200 100%);
+  --login-btn-text: #1a1a1a;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #FF2800 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #FFF200 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #1a1a1a 75%, #000), transparent 55%),
+    linear-gradient(155deg, #FF2800 0%, var(--login-bg-base) 48%, #1a1a1a 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #FF2800 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #FFF200 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #1a1a1a 42%, transparent);
+  --login-glow: #FF2800;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #1a1a1a;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #FF2800 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #FF2800 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #FF2800 22%, transparent);
+  --header-chip-text: #1a1a1a;
+
+  --fab-menu-bg: linear-gradient(145deg, #FF2800, #1a1a1a);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #FF2800;
+  --bs-primary-rgb: 255, 40, 0;
+}
+
+[data-theme='porsche'] {
+  /* Porsche — negro y rojo */
+  --onneb-brand: #D5001C;
+  --onneb-brand-dark: #0a0a0a;
+  --onneb-brand-light: #C8C8C8;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0a0a0a;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #D5001C;
+  --onneb-color-secondary: #C8C8C8;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #D5001C 0%, #0a0a0a 100%);
+
+  --login-bg: #0a0a0a;
+  --login-bg-base: #050505;
+  --login-surface: #D5001C;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #0a0a0a 0%, #D5001C 55%, #C8C8C8 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #D5001C 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #C8C8C8 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #0a0a0a 75%, #000), transparent 55%),
+    linear-gradient(155deg, #D5001C 0%, var(--login-bg-base) 48%, #0a0a0a 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #D5001C 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #C8C8C8 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #0a0a0a 42%, transparent);
+  --login-glow: #D5001C;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #0a0a0a;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #D5001C 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #D5001C 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #D5001C 22%, transparent);
+  --header-chip-text: #0a0a0a;
+
+  --fab-menu-bg: linear-gradient(145deg, #D5001C, #0a0a0a);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #D5001C;
+  --bs-primary-rgb: 213, 0, 28;
+}
+
+[data-theme='lamborghini'] {
+  /* Lamborghini — amarillo y verde */
+  --onneb-brand: #DDB511;
+  --onneb-brand-dark: #0b3d0b;
+  --onneb-brand-light: #00A650;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #111111;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #DDB511;
+  --onneb-color-secondary: #00A650;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #DDB511 0%, #0b3d0b 100%);
+
+  --login-bg: #0b3d0b;
+  --login-bg-base: #050505;
+  --login-surface: #DDB511;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #0b3d0b 0%, #DDB511 55%, #00A650 100%);
+  --login-btn-text: #111111;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #DDB511 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #00A650 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #0b3d0b 75%, #000), transparent 55%),
+    linear-gradient(155deg, #DDB511 0%, var(--login-bg-base) 48%, #0b3d0b 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #DDB511 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #00A650 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #0b3d0b 42%, transparent);
+  --login-glow: #DDB511;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #111111;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #DDB511 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #DDB511 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #DDB511 22%, transparent);
+  --header-chip-text: #111111;
+
+  --fab-menu-bg: linear-gradient(145deg, #DDB511, #0b3d0b);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #DDB511;
+  --bs-primary-rgb: 221, 181, 17;
+}
+
+[data-theme='formula1'] {
+  /* Fórmula 1 — rojo oficial */
+  --onneb-brand: #E10600;
+  --onneb-brand-dark: #15151E;
+  --onneb-brand-light: #FFFFFF;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #15151E;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #E10600;
+  --onneb-color-secondary: #FFFFFF;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #E10600 0%, #15151E 100%);
+
+  --login-bg: #15151E;
+  --login-bg-base: #050505;
+  --login-surface: #E10600;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #15151E 0%, #E10600 55%, #FFFFFF 100%);
+  --login-btn-text: #15151E;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #E10600 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #FFFFFF 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #15151E 75%, #000), transparent 55%),
+    linear-gradient(155deg, #E10600 0%, var(--login-bg-base) 48%, #15151E 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #E10600 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #FFFFFF 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #15151E 42%, transparent);
+  --login-glow: #E10600;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #15151E;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #E10600 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #E10600 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #E10600 22%, transparent);
+  --header-chip-text: #15151E;
+
+  --fab-menu-bg: linear-gradient(145deg, #E10600, #15151E);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #E10600;
+  --bs-primary-rgb: 225, 6, 0;
+}
+
+[data-theme='ktmduke'] {
+  /* KTM Duke — naranja */
+  --onneb-brand: #FF6600;
+  --onneb-brand-dark: #111111;
+  --onneb-brand-light: #FFFFFF;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #111111;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #FF6600;
+  --onneb-color-secondary: #FFFFFF;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #FF6600 0%, #111111 100%);
+
+  --login-bg: #111111;
+  --login-bg-base: #050505;
+  --login-surface: #FF6600;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #111111 0%, #FF6600 55%, #FFFFFF 100%);
+  --login-btn-text: #111111;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #FF6600 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #FFFFFF 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #111111 75%, #000), transparent 55%),
+    linear-gradient(155deg, #FF6600 0%, var(--login-bg-base) 48%, #111111 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #FF6600 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #FFFFFF 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #111111 42%, transparent);
+  --login-glow: #FF6600;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #111111;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #FF6600 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #FF6600 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #FF6600 22%, transparent);
+  --header-chip-text: #111111;
+
+  --fab-menu-bg: linear-gradient(145deg, #FF6600, #111111);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #FF6600;
+  --bs-primary-rgb: 255, 102, 0;
+}
+
+[data-theme='ducatimonster'] {
+  /* Ducati Monster — rojo */
+  --onneb-brand: #CC0000;
+  --onneb-brand-dark: #1a1a1a;
+  --onneb-brand-light: #FFFFFF;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #1a1a1a;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #CC0000;
+  --onneb-color-secondary: #FFFFFF;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #CC0000 0%, #1a1a1a 100%);
+
+  --login-bg: #1a1a1a;
+  --login-bg-base: #050505;
+  --login-surface: #CC0000;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #1a1a1a 0%, #CC0000 55%, #FFFFFF 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #CC0000 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #FFFFFF 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #1a1a1a 75%, #000), transparent 55%),
+    linear-gradient(155deg, #CC0000 0%, var(--login-bg-base) 48%, #1a1a1a 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #CC0000 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #FFFFFF 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #1a1a1a 42%, transparent);
+  --login-glow: #CC0000;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #1a1a1a;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #CC0000 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #CC0000 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #CC0000 22%, transparent);
+  --header-chip-text: #1a1a1a;
+
+  --fab-menu-bg: linear-gradient(145deg, #CC0000, #1a1a1a);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #CC0000;
+  --bs-primary-rgb: 204, 0, 0;
+}
+
+[data-theme='hondacrf'] {
+  /* Honda CRF — rojo off-road */
+  --onneb-brand: #E4002B;
+  --onneb-brand-dark: #111111;
+  --onneb-brand-light: #FFFFFF;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #111111;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #E4002B;
+  --onneb-color-secondary: #FFFFFF;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #E4002B 0%, #111111 100%);
+
+  --login-bg: #111111;
+  --login-bg-base: #050505;
+  --login-surface: #E4002B;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #111111 0%, #E4002B 55%, #FFFFFF 100%);
+  --login-btn-text: #ffffff;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #E4002B 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #FFFFFF 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #111111 75%, #000), transparent 55%),
+    linear-gradient(155deg, #E4002B 0%, var(--login-bg-base) 48%, #111111 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #E4002B 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #FFFFFF 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #111111 42%, transparent);
+  --login-glow: #E4002B;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #111111;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #E4002B 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #E4002B 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #E4002B 22%, transparent);
+  --header-chip-text: #111111;
+
+  --fab-menu-bg: linear-gradient(145deg, #E4002B, #111111);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #E4002B;
+  --bs-primary-rgb: 228, 0, 43;
+}
+
+[data-theme='suzukigsxs'] {
+  /* Suzuki GSX-S — azul */
+  --onneb-brand: #0033A0;
+  --onneb-brand-dark: #0a1628;
+  --onneb-brand-light: #E8E8E8;
+  --onneb-accent-on-brand: #ffffff;
+
+  --onneb-base-black: #0a1628;
+  --onneb-base-white: #ffffff;
+
+  --onneb-color-primary: #0033A0;
+  --onneb-color-secondary: #E8E8E8;
+  --onneb-color-accent: #f8fafc;
+  --onneb-text-muted: #64748b;
+  --onneb-glass-bg: color-mix(in srgb, var(--onneb-brand) 14%, transparent);
+  --onneb-glass-border: color-mix(in srgb, var(--onneb-brand) 34%, transparent);
+  --onneb-sidebar-bg: linear-gradient(180deg, #0033A0 0%, #0a1628 100%);
+
+  --login-bg: #0a1628;
+  --login-bg-base: #050505;
+  --login-surface: #0033A0;
+  --login-text: #ffffff;
+  --login-text-muted: rgba(255, 255, 255, 0.74);
+  --login-border: rgba(255, 255, 255, 0.28);
+  --login-input-bg: transparent;
+  --login-btn-bg: linear-gradient(90deg, #0a1628 0%, #0033A0 55%, #E8E8E8 100%);
+  --login-btn-text: #0a1628;
+  --login-glass-fg: rgba(255, 255, 255, 0.96);
+  --login-glass-fg-muted: rgba(255, 255, 255, 0.68);
+  --login-glass-card: rgba(255, 255, 255, 0.11);
+  --login-field-line: rgba(255, 255, 255, 0.44);
+  --login-bg-gradient:
+    radial-gradient(ellipse 95% 75% at 14% 12%, color-mix(in srgb, #0033A0 48%, transparent), transparent 58%),
+    radial-gradient(ellipse 82% 68% at 86% 18%, color-mix(in srgb, #E8E8E8 32%, transparent), transparent 52%),
+    radial-gradient(ellipse 90% 80% at 50% 100%, color-mix(in srgb, #0a1628 75%, #000), transparent 55%),
+    linear-gradient(155deg, #0033A0 0%, var(--login-bg-base) 48%, #0a1628 100%);
+  --login-glass-surface: var(--login-glass-card);
+  --login-glass-border: rgba(255, 255, 255, 0.22);
+  --login-glass-shadow: color-mix(in srgb, #000 34%, transparent);
+  --login-orb-a: color-mix(in srgb, #0033A0 46%, transparent);
+  --login-orb-b: color-mix(in srgb, #E8E8E8 36%, transparent);
+  --login-orb-c: color-mix(in srgb, #0a1628 42%, transparent);
+  --login-glow: #0033A0;
+
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-text: #0a1628;
+  --app-text-muted: #64748b;
+  --app-border: color-mix(in srgb, #0033A0 12%, #e2e8f0);
+  --header-chip-bg: color-mix(in srgb, #0033A0 8%, #ffffff);
+  --header-chip-border: color-mix(in srgb, #0033A0 22%, transparent);
+  --header-chip-text: #0a1628;
+
+  --fab-menu-bg: linear-gradient(145deg, #0033A0, #0a1628);
+  --fab-menu-color: #ffffff;
+  --bs-primary: #0033A0;
+  --bs-primary-rgb: 0, 51, 160;
+}
+
+/* Carbono — tablas, forms y modales (solo este tema) */
+[data-theme='carbon'] .card {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme='carbon'] #view-main .table-responsive,
+[data-theme='carbon'] .catalogo-empresa-panel .table-responsive,
+[data-theme='carbon'] .swal2-popup.modal-catalogo .table-responsive {
+  background: #09090b;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+[data-theme='carbon'] #view-main .table,
+[data-theme='carbon'] .catalogo-empresa-panel .table,
+[data-theme='carbon'] .swal2-popup.modal-catalogo .table {
+  --bs-table-bg: #09090b;
+  --bs-table-color: #f4f4f5;
+  --bs-table-border-color: rgba(255, 255, 255, 0.28);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+}
+
+[data-theme='carbon'] #view-main .table > :not(caption) > * > *,
+[data-theme='carbon'] .catalogo-empresa-panel .table td,
+[data-theme='carbon'] .catalogo-empresa-panel .table th,
+[data-theme='carbon'] .swal2-popup.modal-catalogo .table > :not(caption) > * > * {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f4f4f5;
+}
+
+[data-theme='carbon'] #view-main .table thead th,
+[data-theme='carbon'] #view-main .table > thead > tr > th,
+[data-theme='carbon'] .catalogo-empresa-panel .table thead th,
+[data-theme='carbon'] .swal2-popup.modal-catalogo .table thead th {
+  background: #18181b !important;
+  color: #fafafa !important;
+  border-bottom-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+[data-theme='carbon'] .table-light,
+[data-theme='carbon'] thead.table-light,
+[data-theme='carbon'] tfoot.table-light,
+[data-theme='carbon'] tr.table-light {
+  --bs-table-bg: #18181b;
+  --bs-table-color: #fafafa;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.06);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.1);
+  --bs-table-border-color: rgba(255, 255, 255, 0.32);
+  color: #fafafa;
+}
+
+[data-theme='carbon'] .catalogo-empresa-panel .table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='carbon'] .form-control,
+[data-theme='carbon'] .form-select,
+[data-theme='carbon'] textarea.form-control {
+  background-color: #18181b;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f4f4f5;
+}
+
+[data-theme='carbon'] .form-control:focus,
+[data-theme='carbon'] .form-select:focus {
+  background-color: #1c1c1f;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fafafa;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='carbon'] .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+[data-theme='carbon'] .form-control:disabled,
+[data-theme='carbon'] .form-select:disabled,
+[data-theme='carbon'] .form-control[readonly] {
+  background-color: #27272a;
+  color: #a1a1aa;
+}
+
+[data-theme='carbon'] .input-group-text {
+  background-color: #27272a;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f4f4f5;
+}
+
+[data-theme='carbon'] .form-label,
+[data-theme='carbon'] label.form-label,
+[data-theme='carbon'] .col-form-label,
+[data-theme='carbon'] .catalogo-form .form-label,
+[data-theme='carbon'] .config-field-label,
+[data-theme='carbon'] .swal2-popup.modal-catalogo .form-label,
+[data-theme='carbon'] .swal2-popup.modal-catalogo label,
+[data-theme='carbon'] .modal .form-label,
+[data-theme='carbon'] .modal label {
+  color: #e4e4e7;
+}
+
+[data-theme='carbon'] .text-dark {
+  color: #f4f4f5 !important;
+}
+
+[data-theme='carbon'] .swal2-popup.modal-catalogo .swal2-title,
+[data-theme='carbon'] .swal2-popup.modal-catalogo .swal2-html-container {
+  color: var(--app-text);
+}
+
+[data-theme='carbon'] .modal-content {
+  background: var(--app-surface);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+[data-theme='carbon'] .modal-header,
+[data-theme='carbon'] .modal-footer {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme='carbon'] .btn-outline-secondary {
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
